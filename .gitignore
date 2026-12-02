@@ -19,3 +19,4 @@ branch-*/
 
 # others
 .claude/
+.codegraph/

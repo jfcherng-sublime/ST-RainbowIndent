@@ -29,7 +29,7 @@ def get_indent_renderers() -> tuple[type[AbstractIndentRenderer], ...]:
 
 
 def list_indent_renderers() -> Generator[type[AbstractIndentRenderer]]:
-    yield from list_all_subclasses(AbstractIndentRenderer, skip_abstract=True)  # type: ignore[type-abstract]
+    yield from list_all_subclasses(AbstractIndentRenderer, skip_abstract=True)
 
 
 class AbstractIndentRenderer(ABC):

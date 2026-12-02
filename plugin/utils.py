@@ -59,7 +59,7 @@ def debounce[T: Callable](time_s: float | Callable[[], float] = 0.3) -> Callable
                     return None  # a newer call for this subject superseded this one
                 return func(*args, **kwargs)
 
-            resolved_time_s = time_s() if callable(time_s) else time_s
+            resolved_time_s = time_s if isinstance(time_s, int | float) else time_s()
             sublime.set_timeout_async(call_function, int(resolved_time_s * 1000))
 
         return cast(T, debounced)

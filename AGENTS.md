@@ -13,14 +13,14 @@ ST-RainbowIndent is a Sublime Text 4 plugin that colorizes indentation levels fo
 make install-dev          # Dev dependencies only
 make install-all          # All dependency groups
 
-# Run all CI checks (mypy + ruff lint + ruff format)
+# Run all CI checks (ty + ruff lint + ruff format)
 make ci-check
 
 # Run all unit tests
 make ci-test
 
 # Individual checks
-uv run --dev mypy -p plugin
+uv run --dev ty check
 uv run --dev ruff check --diff .
 uv run --dev ruff format --diff .
 
@@ -32,7 +32,7 @@ make ci-fix-unsafe        # Include unsafe fixes
 make update-changelog
 ```
 
-Unit tests use pytest with a mock ``sublime`` module (see ``tests/__init__.py``). CI runs mypy, ruff, and pytest.
+Unit tests use pytest with a mock ``sublime`` module (see ``tests/__init__.py``). CI runs ty, ruff, and pytest.
 
 ## Architecture
 
@@ -53,7 +53,7 @@ Unit tests use pytest with a mock ``sublime`` module (see ``tests/__init__.py``)
 ## Code Conventions
 
 - Python 3.14+ features: lazy annotation evaluation via PEP 649 (no `from __future__ import annotations` needed), `match` statements, `type` aliases, `@override`, `Self`
-- Strict mypy with custom type stubs in `typings/`
+- Type-checked with ty, using custom type stubs in `typings/`
 - Ruff: line length 120, preview mode, rules: E/F/W/I/UP/FURB/SIM
 - Conventional commits (`feat:`, `fix:`, `refactor:`, `chore:`, etc.)
 - Frozen dataclasses for value objects, `@cache`/`@cached_property` for memoization
